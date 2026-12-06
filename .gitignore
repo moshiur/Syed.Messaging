@@ -10,3 +10,6 @@ nupkgs/
 
 # Claude Code per-user state (settings.local.json, etc.)
 .claude/
+
+# Test coverage output (dotnet test --collect:"XPlat Code Coverage" --results-directory ./coverage)
+coverage/

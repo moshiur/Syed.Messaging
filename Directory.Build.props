@@ -9,7 +9,7 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/moshiur/Syed.Messaging</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <Copyright>Copyright © 2025 Moshiur. All rights reserved.</Copyright>
+    <Copyright>Copyright © 2025-2026 Moshiur. All rights reserved.</Copyright>
     <PackageTags>messaging;rabbitmq;kafka;azure-service-bus;dotnet;cqrs;saga;outbox;inbox</PackageTags>
 
     <!-- Default: not packable. Library projects opt in. -->

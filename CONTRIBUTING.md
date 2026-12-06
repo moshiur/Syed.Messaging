@@ -4,6 +4,8 @@ Thank you for considering a contribution.
 
 Syed.Messaging is an evolving, experimental framework — feedback and contributions are highly appreciated.
 
+New here (or an AI tool picking up work)? Start with [NOTES.md](NOTES.md) for the current state, open issues and working conventions.
+
 ---
 
 ## 🧭 Project Philosophy
