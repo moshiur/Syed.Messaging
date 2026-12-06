@@ -114,13 +114,14 @@ Two-step wiring: register a `SagaMessageHandler<TMessage>` as the consumer for e
 
 ## Conventions
 
-- **Test framework** — xUnit + FluentAssertions + Moq, in-memory EF Core for outbox/inbox/saga store tests. Broker-free unit tests across 7 projects; run `dotnet test` for the current count. Broker-touching tests skip when env vars are unset.
+- **Test framework** — xUnit + FluentAssertions + Moq, in-memory EF Core for outbox/inbox/saga store tests. Broker-free unit tests across 8 projects; run `dotnet test` for the current count. Broker-touching tests skip when env vars are unset.
 - **Diff philosophy** ([CONTRIBUTING.md](CONTRIBUTING.md)) — minimalism over complexity, composition over inheritance, predictability over magic, consistency across transports. New transport features should land on RabbitMQ, Kafka, and ASB together if they touch the abstraction layer.
 - **Roadmap status** — [ROADMAP.md](ROADMAP.md) and [docs/task.md](docs/task.md) sometimes disagree on completed milestones (e.g. ASB hardening, schema registry). Treat `docs/task.md` as more current; reconcile when touching either doc. The active execution plan is [docs/office-hours-quarter-plan.md](docs/office-hours-quarter-plan.md).
-- **CONTRIBUTING.md** — currently rendered with escaped Markdown (`\#`, `\*\*`, `&nbsp;`). If editing it, restore proper Markdown — don't preserve the escapes.
+- **Shared handoff** — [NOTES.md](NOTES.md) holds the current state, open work, release process and multi-tool working rules. Read it first and keep it current.
 
 ## Key references
 
+- [NOTES.md](NOTES.md) — shared handoff for contributors and AI tools (current state, open issues, downstream consumers)
 - [README.md](README.md) — public-facing pitch + quick start (this is the canonical "how to use the library" entry point)
 - [docs/architecture_analysis.md](docs/architecture_analysis.md) — design deep-dive, extension-point table, ADRs
 - [docs/walkthrough.md](docs/walkthrough.md) and [docs/implementation_plan.md](docs/implementation_plan.md) — historical milestone notes (Type Registry, EF Saga Persistence)
