@@ -5,7 +5,7 @@
 [![Build & Test](https://github.com/moshiur/Syed.Messaging/actions/workflows/publish.yml/badge.svg)](https://github.com/moshiur/Syed.Messaging/actions/workflows/publish.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)
-![Version](https://img.shields.io/badge/version-1.2.2-green.svg)
+![Version](https://img.shields.io/badge/version-1.3.0-green.svg)
 
 ---
 
@@ -101,8 +101,8 @@ Block scale-up when conversion ratio spikes (broken pipeline). Scale on retry pr
 The publish workflow ([.github/workflows/publish.yml](.github/workflows/publish.yml)) pushes packages to **NuGet.org** (when the `NUGET_API_KEY` secret is set on the release) and **GitHub Packages** (always). For most users, NuGet.org is the easier path:
 
 ```bash
-dotnet add package Syed.Messaging.Core --version 1.2.2
-dotnet add package Syed.Messaging.RabbitMq --version 1.2.2
+dotnet add package Syed.Messaging.Core --version 1.3.0
+dotnet add package Syed.Messaging.RabbitMq --version 1.3.0
 ```
 
 > If a specific version isn't on NuGet.org yet, it's available on [GitHub Packages](https://github.com/moshiur/Syed.Messaging/packages). Add that feed with a personal access token scoped to `read:packages`:
@@ -418,13 +418,13 @@ services.AddOpenTelemetry()
 
 ## 🧪 Testing
 
-A broker-free unit test suite across 7 test projects (run `dotnet test` for the current count). Broker-touching tests are skipped when the relevant env var is unset; the CI workflow at [.github/workflows/publish.yml](.github/workflows/publish.yml) spins up Kafka + Zookeeper as service containers.
+A broker-free unit test suite across 8 test projects (run `dotnet test` for the current count). Broker-touching tests are skipped when the relevant env var is unset; the CI workflow at [.github/workflows/publish.yml](.github/workflows/publish.yml) spins up Kafka + Zookeeper as service containers.
 
 ```bash
 dotnet test Syed.Messaging.sln -c Release
 ```
 
-> No in-memory test transport ships in v1.2.0 — integration tests need Testcontainers or a real local broker. An `IMessageTransport` in-memory implementation is on the contribution wishlist.
+> As of v1.3.0 there is still no in-memory `IMessageTransport`. The unit tests mock `IMessageTransport` with Moq, and the saga package ships in-memory state, lock and timeout stores (`InMemorySagaStateStore`, `InMemorySagaLockProvider`, `InMemorySagaTimeoutStore`) for broker-free saga tests. End-to-end transport tests need Testcontainers or a real local broker (`docker compose up -d`). An in-memory transport is on the contribution wishlist.
 
 ---
 
